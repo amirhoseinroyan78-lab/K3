@@ -1,0 +1,861 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#176b3b">
+
+<title>املای جنگلی | فارسی دوم</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(
+        #c7f1bc,
+        #e9fbdc,
+        #fff4ce
+    );
+    color: #285333;
+    text-align: center;
+}
+
+button,input {
+    font-family: inherit;
+}
+
+header {
+    background: linear-gradient(
+        135deg,
+        #12562f,
+        #39a65d
+    );
+    color: white;
+    padding: 22px 10px;
+    border-radius: 0 0 35px 35px;
+    box-shadow: 0 5px 15px #0002;
+}
+
+header h1 {
+    font-size: 25px;
+    margin: 8px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.teacher {
+    display: inline-block;
+    background: #ffe99b;
+    color: #684c15;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 15px;
+}
+
+.forest {
+    font-size: 40px;
+    margin: 15px;
+}
+
+.intro {
+    background: white;
+    border-radius: 25px;
+    padding: 20px;
+    line-height: 2.2;
+    box-shadow: 0 5px 15px #0001;
+}
+
+.start {
+    background: #22934c;
+    color: white;
+    width: 100%;
+    padding: 19px;
+    border: 0;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+#game,#result {
+    display: none;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.stat {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px #0001;
+}
+
+.progress-bg {
+    height: 15px;
+    background: #c9e6c6;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg,
+        #f6c64c,
+        #269d51
+    );
+    transition: .4s;
+}
+
+.card {
+    background: white;
+    border-radius: 30px;
+    padding: 22px 17px;
+    box-shadow: 0 5px 18px #0002;
+}
+
+.animal {
+    font-size: 65px;
+}
+
+.lesson {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #e2f5d9;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.title {
+    font-size: 23px;
+    color: #228044;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.instruction {
+    background: #fff3cc;
+    padding: 15px;
+    border-radius: 18px;
+    line-height: 2;
+    margin: 15px 0;
+}
+
+.eaten {
+    background: #fff0d6;
+    color: #b66b18;
+    font-size: 30px;
+    padding: 17px 8px;
+    border-radius: 17px;
+    letter-spacing: 3px;
+    direction: rtl;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border: 3px solid #9ed5a5;
+    border-radius: 17px;
+    font-size: 23px;
+    text-align: center;
+    outline: none;
+    margin-top: 15px;
+    background: #fbfff8;
+}
+
+input:focus {
+    border-color: #239b4f;
+}
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    border-radius: 17px;
+    margin-top: 12px;
+    color: white;
+    background: #23964d;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.next {
+    background: #e69b2d;
+    display: none;
+}
+
+.feedback {
+    display: none;
+    padding: 17px;
+    border-radius: 17px;
+    line-height: 2;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.good {
+    display: block;
+    background: #d7f8d9;
+    color: #17662e;
+}
+
+.bad {
+    display: block;
+    background: #ffeadb;
+    color: #a64b17;
+}
+
+.result-card {
+    background: white;
+    border-radius: 30px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.big-star {
+    font-size: 55px;
+}
+
+footer {
+    padding: 25px;
+    font-size: 13px;
+    color: #4a784b;
+    line-height: 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🌳 املای جنگلی 🌳</h1>
+
+<p>ماجراجویی در دنیای کلمات فارسی دوم</p>
+
+<div class="teacher">
+آموزگار: رحمان‌زاده
+</div>
+
+</header>
+
+
+<div class="container" id="home">
+
+<div class="forest">
+🌲 🐻 🌳 🐰 🌲
+</div>
+
+<div class="intro">
+
+<h2>سلام قهرمان کوچولو! 🌼</h2>
+
+موریانه‌های بازیگوش به جنگل آمده‌اند!
+
+آن‌ها یک حرف از کلمه‌ها را خورده‌اند.
+
+تو باید با دقت فکر کنی و کلمه را درست بنویسی.
+
+<br>
+
+🐛 هر کلمه درست = ۱۰ امتیاز
+
+<br>
+
+⭐ اگر اشتباه کردی، دوباره تلاش کن.
+
+<br>
+
+🏆 در پایان ستاره‌های خودت را دریافت کن!
+
+<br><br>
+
+<strong>
+آماده‌ای قهرمان جنگل؟
+</strong>
+
+<button class="start" onclick="startGame()">
+شروع بازی املایی 🌱
+</button>
+
+</div>
+
+</div>
+
+
+<div class="container" id="game">
+
+<div class="stats">
+
+<div class="stat">
+⭐ امتیاز: <span id="score">۰</span>
+</div>
+
+<div class="stat">
+📚 کلمه: <span id="number">۱</span>
+</div>
+
+<div class="stat">
+🌟 درست: <span id="correctCount">۰</span>
+</div>
+
+</div>
+
+<div class="progress-bg">
+<div id="progress"></div>
+</div>
+
+<div class="card">
+
+<div class="animal" id="animal">🐻</div>
+
+<div class="lesson" id="lesson">
+درس سوم
+</div>
+
+<div class="title">
+🐛 املای موریانه‌ای
+</div>
+
+<div class="instruction" id="hint"></div>
+
+<div class="eaten" id="eaten"></div>
+
+<input
+id="answer"
+type="text"
+placeholder="کلمه را کامل بنویس..."
+autocomplete="off"
+>
+
+<button class="btn" id="check"
+onclick="checkAnswer()">
+
+بررسی املا 🌿
+
+</button>
+
+<div id="feedback" class="feedback"></div>
+
+<button class="btn next"
+id="next"
+onclick="nextQuestion()">
+
+کلمه بعدی 🦋
+
+</button>
+
+</div>
+
+</div>
+
+
+<div class="container" id="result">
+
+<div class="result-card">
+
+<div class="big-star">🏆</div>
+
+<h2>آفرین قهرمان جنگل!</h2>
+
+<p>تمرین املای تو به پایان رسید.</p>
+
+<div class="big-star" id="stars">
+⭐⭐⭐
+</div>
+
+<h2>
+امتیاز:
+<span id="finalScore">۰</span>
+</h2>
+
+<p id="finalMessage"></p>
+
+<h3>🌼 کلمات نیازمند تمرین:</h3>
+
+<div id="wrongList"></div>
+
+<button class="btn" onclick="repeatWrong()">
+تمرین دوباره کلمات اشتباه
+</button>
+
+<button class="btn" style="background:#777"
+onclick="goHome()">
+بازگشت به جنگل
+</button>
+
+</div>
+
+</div>
+
+
+<footer>
+
+فارسی دوم ابتدایی
+
+<br>
+
+درس سوم: خرس کوچولو
+
+<br>
+
+درس چهارم: مدرسه خرگوش‌ها
+
+<br>
+
+آموزگار: رحمان‌زاده
+
+</footer>
+
+
+<script>
+
+/* ============================
+بانک ۴۸ کلمه املایی
+============================ */
+
+const words = [
+
+{w:"نفهمیده",l:3,h:"وقتی کسی متوجه موضوعی نشده باشد، آن را ... است.",e:"🐻"},
+{w:"بی‌حوصله",l:3,h:"کسی که حوصله انجام کاری را ندارد.",e:"🐻"},
+{w:"گرسنه",l:3,h:"وقتی به غذا نیاز داریم، ... هستیم.",e:"🐻"},
+{w:"کندوی",l:3,h:"خانه زنبور عسل را چه می‌نامند؟",e:"🐝"},
+{w:"عسل",l:3,h:"خوراکی شیرینی که زنبورها می‌سازند.",e:"🐝"},
+{w:"کثیف",l:3,h:"مخالف پاکیزه.",e:"🐻"},
+{w:"عزیزم",l:3,h:"کلمه‌ای محبت‌آمیز برای صدا زدن.",e:"❤️"},
+{w:"میکروب‌ها",l:3,h:"موجودات بسیار کوچکی که بعضی از آن‌ها بیماری‌زا هستند.",e:"🔬"},
+{w:"موجودات",l:3,h:"انسان‌ها، جانوران و گیاهان ... هستند.",e:"🌱"},
+{w:"خطرناک",l:3,h:"چیزی که ممکن است آسیب برساند.",e:"🐻"},
+{w:"تصمیم",l:3,h:"وقتی انتخاب می‌کنیم، ... می‌گیریم.",e:"🐻"},
+{w:"صبح",l:3,h:"زمان طلوع خورشید.",e:"🌞"},
+{w:"گنجشک",l:3,h:"پرنده کوچک و آشنای حیاط.",e:"🐦"},
+{w:"اتفاقی",l:3,h:"کاری که بدون برنامه قبلی رخ می‌دهد.",e:"🐻"},
+{w:"پاکیزه",l:3,h:"مخالف کثیف.",e:"🧼"},
+{w:"غذا",l:3,h:"خوراکی مورد نیاز بدن.",e:"🍎"},
+{w:"استراحت",l:3,h:"بعد از فعالیت برای رفع خستگی ... می‌کنیم.",e:"🌳"},
+{w:"پزشک",l:3,h:"کسی که بیماران را درمان می‌کند.",e:"🩺"},
+{w:"مدتی",l:3,h:"برای اشاره به یک بازه زمانی می‌گوییم ...",e:"⏰"},
+{w:"تندرست",l:3,h:"کسی که سالم و سلامت است.",e:"🐻"},
+{w:"سفارش",l:3,h:"درخواست انجام کاری از دیگری.",e:"🌿"},
+{w:"تکان",l:3,h:"حرکت دادن چیزی را ... دادن می‌گویند.",e:"🌳"},
+{w:"ستاره",l:3,h:"چیزی درخشان در آسمان شب.",e:"⭐"},
+{w:"پرتاب",l:3,h:"انداختن چیزی به سمت جلو.",e:"⚽"},
+{w:"خواب",l:3,h:"کاری که شب‌ها برای استراحت انجام می‌دهیم.",e:"🌙"},
+{w:"چه‌طور",l:3,h:"برای پرسیدن روش انجام کار می‌گوییم ...؟",e:"🐻"},
+
+{w:"مدرسه",l:4,h:"جایی که دانش‌آموزان در آن درس می‌خوانند.",e:"🏫"},
+{w:"خرگوش‌ها",l:4,h:"جانوران گوش‌درازی که هویج دوست دارند.",e:"🐰"},
+{w:"منتظر",l:4,h:"کسی که چشم‌به‌راه رسیدن دیگری است.",e:"🐰"},
+{w:"معلم",l:4,h:"کسی که به دانش‌آموزان درس می‌دهد.",e:"👩‍🏫"},
+{w:"سبد",l:4,h:"وسیله‌ای برای گذاشتن میوه و خوراکی.",e:"🧺"},
+{w:"هویج",l:4,h:"سبزی نارنجی‌رنگ محبوب خرگوش‌ها.",e:"🥕"},
+{w:"پشمالو",l:4,h:"جانوری که موهای زیاد و نرم دارد.",e:"🐰"},
+{w:"لبخند",l:4,h:"حالت زیبای چهره هنگام خندیدن.",e:"😊"},
+{w:"دم‌پنبه‌ای",l:4,h:"دمی نرم و سفید مانند پنبه.",e:"🐰"},
+{w:"صدایی",l:4,h:"چیزی که با گوش می‌شنویم، یک ... دارد.",e:"🔔"},
+{w:"سکوت",l:4,h:"زمانی که صدایی شنیده نمی‌شود.",e:"🤫"},
+{w:"قرمزی",l:4,h:"نامی برای حالت سرخ بودن.",e:"🍎"},
+{w:"حمام",l:4,h:"جایی برای شست‌وشو.",e:"🛁"},
+{w:"پرنده‌ها",l:4,h:"جانورانی که بال و پر دارند.",e:"🐦"},
+{w:"لانه",l:4,h:"خانه‌ای که بعضی پرندگان می‌سازند.",e:"🪺"},
+{w:"مهربانی",l:4,h:"رفتار خوب و دوستانه با دیگران.",e:"❤️"},
+{w:"آفرین",l:4,h:"وقتی کسی کار خوبی می‌کند به او می‌گوییم ...",e:"🌟"},
+{w:"پرنده",l:4,h:"جانوری که بال و پر دارد.",e:"🕊️"},
+{w:"پاکیزگی",l:4,h:"تمیز بودن و دوری از آلودگی.",e:"🧼"},
+{w:"عزیز",l:4,h:"کسی که دوستش داریم برای ما ... است.",e:"❤️"},
+{w:"بچه",l:4,h:"کودک را با این کلمه نیز می‌شناسیم.",e:"🐰"},
+{w:"برگشت",l:4,h:"دوباره به جای قبلی خود رفت.",e:"🐰"},
+{w:"زودزود",l:4,h:"وقتی کاری را با فاصله زمانی کم انجام می‌دهیم.",e:"⏰"}
+
+];
+
+
+/* ============================
+متغیرهای بازی
+============================ */
+
+let list=[];
+let index=0;
+let score=0;
+let correct=0;
+let wrong=[];
+let attempts=0;
+let locked=false;
+
+
+/* ============================
+یکسان سازی حروف
+============================ */
+
+function norm(s){
+
+return s.trim()
+.replace(/ي/g,"ی")
+.replace(/ك/g,"ک")
+.replace(/\u200c/g,"")
+.replace(/\s/g,"")
+.replace(/[ًٌٍَُِّ]/g,"");
+
+}
+
+
+/* ============================
+اعداد فارسی
+============================ */
+
+function fa(n){
+
+return String(n).replace(
+/[0-9]/g,
+d=>"۰۱۲۳۴۵۶۷۸۹"[d]
+);
+
+}
+
+
+/* ============================
+حذف یک حرف
+============================ */
+
+function missingWord(word){
+
+let chars=[...word];
+
+let positions=[];
+
+for(let i=0;i<chars.length;i++){
+
+if(!["ا","آ","و","ی","‌"].includes(chars[i])){
+positions.push(i);
+}
+
+}
+
+let p=positions[
+Math.floor(Math.random()*positions.length)
+];
+
+chars[p]="🐛";
+
+return chars.join("");
+
+}
+
+
+/* ============================
+شروع بازی
+============================ */
+
+function startGame(custom=null){
+
+list=custom ?
+[...custom] :
+[...words].sort(()=>Math.random()-.5);
+
+index=0;
+score=0;
+correct=0;
+wrong=[];
+attempts=0;
+
+document.getElementById("home").style.display="none";
+document.getElementById("result").style.display="none";
+document.getElementById("game").style.display="block";
+
+showQuestion();
+
+}
+
+
+/* ============================
+نمایش سؤال
+============================ */
+
+function showQuestion(){
+
+if(index>=list.length){
+finish();
+return;
+}
+
+locked=false;
+attempts=0;
+
+let item=list[index];
+
+document.getElementById("animal").innerText=item.e;
+
+document.getElementById("lesson").innerText=
+"درس "+fa(item.l);
+
+document.getElementById("hint").innerText=item.h;
+
+document.getElementById("eaten").innerText=
+missingWord(item.w);
+
+document.getElementById("answer").value="";
+document.getElementById("answer").disabled=false;
+
+document.getElementById("check").style.display="block";
+document.getElementById("next").style.display="none";
+
+let fb=document.getElementById("feedback");
+
+fb.style.display="none";
+fb.className="feedback";
+
+document.getElementById("number").innerText=
+fa(index+1);
+
+document.getElementById("score").innerText=
+fa(score);
+
+document.getElementById("correctCount").innerText=
+fa(correct);
+
+document.getElementById("progress").style.width=
+(index/list.length*100)+"%";
+
+}
+
+
+/* ============================
+بررسی املا
+============================ */
+
+function checkAnswer(){
+
+if(locked)return;
+
+let input=document.getElementById("answer");
+
+let answer=norm(input.value);
+
+let target=norm(list[index].w);
+
+let fb=document.getElementById("feedback");
+
+if(!answer){
+
+fb.className="feedback bad";
+fb.innerText="🌼 اول کلمه را بنویس قهرمان کوچولو!";
+fb.style.display="block";
+return;
+
+}
+
+if(answer===target){
+
+locked=true;
+correct++;
+
+score+=attempts===0?10:5;
+
+fb.className="feedback good";
+
+let messages=[
+"🌟 آفرین! کلمه را درست نوشتی!",
+"🐻 خرس کوچولو به تو افتخار می‌کند!",
+"🐰 خرگوش‌ها برایت دست می‌زنند!",
+"🌈 چه عالی! یک ستاره دیگر گرفتی!",
+"👏 تو یک قهرمان املایی هستی!"
+];
+
+fb.innerText=
+messages[Math.floor(Math.random()*messages.length)];
+
+input.disabled=true;
+
+document.getElementById("check").style.display="none";
+document.getElementById("next").style.display="block";
+
+}else{
+
+attempts++;
+
+fb.className="feedback bad";
+
+if(attempts===1){
+
+fb.innerText=
+"🐛 یک حرف را اشتباه نوشتی! دوباره با دقت نگاه کن و تلاش کن.";
+
+}else if(attempts===2){
+
+fb.innerText=
+"🌼 به صدای کلمه و راهنمای آن دقت کن. یک فرصت دیگر داری!";
+
+}else{
+
+locked=true;
+
+fb.innerText=
+"💚 اشکالی ندارد! پاسخ درست: "+list[index].w+
+"؛ این کلمه را به خاطر بسپار.";
+
+if(!wrong.some(x=>x.w===list[index].w)){
+wrong.push(list[index]);
+}
+
+input.value=list[index].w;
+input.disabled=true;
+
+document.getElementById("check").style.display="none";
+document.getElementById("next").style.display="block";
+
+}
+
+}
+
+document.getElementById("score").innerText=fa(score);
+document.getElementById("correctCount").innerText=fa(correct);
+
+}
+
+
+/* ============================
+سؤال بعدی
+============================ */
+
+function nextQuestion(){
+
+index++;
+showQuestion();
+
+}
+
+
+/* ============================
+پایان
+============================ */
+
+function finish(){
+
+document.getElementById("game").style.display="none";
+document.getElementById("result").style.display="block";
+
+document.getElementById("progress").style.width="100%";
+
+document.getElementById("finalScore").innerText=fa(score);
+
+let stars=score>=400?"⭐⭐⭐⭐⭐":
+score>=300?"⭐⭐⭐⭐":
+score>=200?"⭐⭐⭐":
+"⭐⭐";
+
+document.getElementById("stars").innerText=stars;
+
+document.getElementById("finalMessage").innerText=
+"از "+fa(list.length)+" کلمه، "+
+fa(correct)+" کلمه را درست نوشتی.";
+
+let area=document.getElementById("wrongList");
+
+area.innerHTML="";
+
+if(wrong.length===0){
+
+area.innerHTML="<p>🌟 همه کلمات را عالی نوشتی!</p>";
+
+}else{
+
+wrong.forEach(item=>{
+
+let p=document.createElement("p");
+
+p.innerText="🌱 "+item.w;
+
+area.appendChild(p);
+
+});
+
+}
+
+}
+
+
+/* ============================
+تمرین کلمات اشتباه
+============================ */
+
+function repeatWrong(){
+
+if(wrong.length===0){
+
+alert("آفرین! کلمه اشتباهی نداری.");
+
+return;
+
+}
+
+let copy=[...wrong];
+
+startGame(copy);
+
+}
+
+
+/* ============================
+بازگشت
+============================ */
+
+function goHome(){
+
+document.getElementById("game").style.display="none";
+document.getElementById("result").style.display="none";
+document.getElementById("home").style.display="block";
+
+}
+
+
+/* ============================
+کلید ورود
+============================ */
+
+document.getElementById("answer").addEventListener(
+"keydown",
+function(event){
+
+if(event.key==="Enter"){
+
+if(locked){
+nextQuestion();
+}else{
+checkAnswer();
+}
+
+}
+}
+);
+
+</script>
+
+</body>
+</html>
